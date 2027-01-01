@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Anfitrión - Rockola Colaborativa</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="host-container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Rockola Familiar • Panel Anfitrión</h1>
+        <span>Reproducción automática en orden de llegada (FIFO)</span>
+      </div>
+      <div id="connection-status" class="status-pill">Conectando...</div>
+    </header>
+
+    <div class="host-grid">
+      <!-- Columna izquierda: Reproductor y controles -->
+      <section>
+        <div class="card">
+          <div class="player-wrapper">
+            <div id="player"></div>
+            <div id="player-overlay" class="player-overlay">
+              <h2 id="overlay-title">Listo para arrancar la fiesta</h2>
+              <p id="overlay-desc">
+                Pulsa el botón para habilitar el sonido automático del navegador y comenzar a reproducir la cola.
+              </p>
+              <button id="start-btn" class="btn btn-start">
+                Iniciar Rockola
+              </button>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="now-info">
+              <div class="now-label">Sonando ahora</div>
+              <div id="now-title" class="now-title">En espera...</div>
+              <div id="now-meta" class="now-meta">Sin canción activa</div>
+            </div>
+
+            <div class="controls-group">
+              <button id="toggle-lock-btn" class="btn btn-secondary btn-sm">
+                Desbloquear controles
+              </button>
+              <div id="admin-controls" class="controls-group hidden">
+                <button id="play-pause-btn" class="btn btn-secondary btn-sm">Pausa / Play</button>
+                <button id="skip-btn" class="btn btn-secondary btn-sm">Saltar canción</button>
+                <button id="clear-queue-btn" class="btn btn-danger btn-sm">Vaciar cola</button>
+              </div>
+            </div>
+          </div>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Columna derecha: QR + Cola -->
+      <aside>
+        <section class="card qr-box">
+          <div class="card-title" style="width:100%;">
+            <span>Escanea para pedir música</span>
+          </div>
+          <div class="qr-frame">
+            <img id="qr-img" src="" alt="Código QR para invitados" />
+          </div>
+          <div id="qr-url-text" class="qr-url"></div>
+          <div id="qr-local-warning" class="hint warn hidden">
+            Estás en modo local (Live Server). Cuando lo publiques en GitHub Pages, este QR funcionará desde cualquier celular.
+          </div>
+          <div id="qr-editor" class="qr-edit-row hidden">
+            <input type="url" id="qr-url-input" placeholder="URL pública para el QR" />
+            <button id="save-qr-btn" class="btn btn-secondary btn-sm">Actualizar</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">
+            <span>Cola de espera (FIFO)</span>
+            <span id="queue-count" class="count-badge">0</span>
+          </div>
+          <div class="queue-scroll">
+            <ul id="queue-list" class="queue-list">
+              <li class="empty-state">No hay canciones en espera todavía.</li>
+            </ul>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script type="module" src="js/host.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rockola Colaborativa - Año Nuevo</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="guest-container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Rockola Familiar</h1>
+        <span>Año Nuevo • Cola en orden de llegada</span>
+      </div>
+      <div id="connection-status" class="status-pill">Conectando...</div>
+    </header>
+
+    <!-- Sonando ahora -->
+    <section class="card now-playing" id="now-playing-card">
+      <img id="now-thumb" class="now-thumb hidden" src="" alt="Miniatura actual" />
+      <div class="now-info">
+        <div class="now-label">Sonando ahora</div>
+        <div id="now-title" class="now-title">Esperando música...</div>
+        <div id="now-meta" class="now-meta">Agrega la primera canción abajo</div>
+      </div>
+    </section>
+
+    <!-- Formulario para agregar enlace -->
+    <section class="card">
+      <div class="card-title">
+        <span>Agregar canción</span>
+      </div>
+      <form id="song-form" autocomplete="off">
+        <div class="form-group">
+          <label for="guest-name">Tu nombre</label>
+          <input
+            type="text"
+            id="guest-name"
+            placeholder="Ej. Tía María, Ronald, Primo Carlos..."
+            maxlength="30"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="youtube-url">Enlace de YouTube</label>
+          <input
+            type="url"
+            id="youtube-url"
+            placeholder="Pega el link de YouTube o YouTube Music"
+            required
+          />
+          <div class="hint">
+            Acepta enlaces de YouTube, youtu.be, YouTube Music y Shorts.
+          </div>
+        </div>
+        <button type="submit" id="submit-btn" class="btn btn-primary">
+          Agregar a la cola
+        </button>
+      </form>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Cola FIFO en vivo -->
+    <section class="card">
+      <div class="card-title">
+        <span>Próximas canciones</span>
+        <span id="queue-count" class="count-badge">0</span>
+      </div>
+      <ul id="queue-list" class="queue-list">
+        <li class="empty-state">La cola está vacía. ¡Sé el primero en pedir una!</li>
+      </ul>
+    </section>
+
+    <p class="footer-note">Las canciones se reproducen automáticamente según el orden de llegada.</p>
+  </main>
+
+  <script type="module" src="js/guest.js"></script>
+</body>
+</html>
