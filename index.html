@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rockola Colaborativa - Año Nuevo</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="guest-container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Rockola Familiar</h1>
+        <span>Año Nuevo • Cola en orden de llegada</span>
+      </div>
+      <div id="connection-status" class="status-pill">Conectando...</div>
+    </header>
+
+    <!-- Sonando ahora -->
+    <section class="card now-playing" id="now-playing-card">
+      <img id="now-thumb" class="now-thumb hidden" src="" alt="Miniatura actual" />
+      <div class="now-info">
+        <div class="now-label">Sonando ahora</div>
+        <div id="now-title" class="now-title">Esperando música...</div>
+        <div id="now-meta" class="now-meta">Agrega la primera canción abajo</div>
+      </div>
+    </section>
+
+    <!-- Formulario para agregar enlace -->
+    <section class="card">
+      <div class="card-title">
+        <span>Agregar canción</span>
+      </div>
+      <form id="song-form" autocomplete="off">
+        <div class="form-group">
+          <label for="guest-name">Tu nombre</label>
+          <input
+            type="text"
+            id="guest-name"
+            placeholder="Ej. Tía María, Ronald, Primo Carlos..."
+            maxlength="30"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="youtube-url">Enlace de YouTube</label>
+          <input
+            type="url"
+            id="youtube-url"
+            placeholder="Pega el link de YouTube o YouTube Music"
+            required
+          />
+          <div class="hint">
+            Acepta enlaces de YouTube, youtu.be, YouTube Music y Shorts.
+          </div>
+        </div>
+        <button type="submit" id="submit-btn" class="btn btn-primary">
+          Agregar a la cola
+        </button>
+      </form>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Cola FIFO en vivo -->
+    <section class="card">
+      <div class="card-title">
+        <span>Próximas canciones</span>
+        <span id="queue-count" class="count-badge">0</span>
+      </div>
+      <ul id="queue-list" class="queue-list">
+        <li class="empty-state">La cola está vacía. ¡Sé el primero en pedir una!</li>
+      </ul>
+    </section>
+
+    <p class="footer-note">Las canciones se reproducen automáticamente según el orden de llegada.</p>
+  </main>
+
+  <script type="module" src="js/guest.js"></script>
+</body>
+</html>
